@@ -1,0 +1,94 @@
+CREATE TABLE ProductDB (
+
+    id INTEGER NOT NULL PRIMARY KEY,
+
+    title TEXT NOT NULL,
+
+    price REAL NOT NULL,
+
+    description TEXT NOT NULL,
+
+    category TEXT NOT NULL,
+
+    image TEXT NOT NULL,
+
+    ratingRate REAL NOT NULL,
+
+    ratingCount INTEGER NOT NULL
+
+);
+
+
+selectAll:
+SELECT *
+FROM ProductDB;
+
+
+selectProductById:
+SELECT *
+FROM ProductDB
+WHERE id = ?;
+
+
+insertOrReplaceProduct:
+INSERT OR REPLACE INTO ProductDB(
+    id,
+    title,
+    price,
+    description,
+    category,
+    image,
+    ratingRate,
+    ratingCount
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+
+deleteProduct:
+DELETE FROM ProductDB
+WHERE id = ?;
+
+
+selectByMinimumRating:
+SELECT *
+FROM ProductDB
+WHERE ratingRate >= ?;
+
+
+sortByPriceLowHigh:
+SELECT *
+FROM ProductDB
+ORDER BY price ASC;
+
+
+sortByPriceHighLow:
+SELECT *
+FROM ProductDB
+ORDER BY price DESC;
+
+
+sortByRatingHighLow:
+SELECT *
+FROM ProductDB
+ORDER BY ratingRate DESC;
+
+
+selectByMinimumRatingAndPriceLowHigh:
+SELECT *
+FROM ProductDB
+WHERE ratingRate >= ?
+ORDER BY price ASC;
+
+
+selectByMinimumRatingAndPriceHighLow:
+SELECT *
+FROM ProductDB
+WHERE ratingRate >= ?
+ORDER BY price DESC;
+
+
+selectByMinimumRatingAndRatingHighLow:
+SELECT *
+FROM ProductDB
+WHERE ratingRate >= ?
+ORDER BY ratingRate DESC;
